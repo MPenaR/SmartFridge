@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>La nevera</title>
+</head>
+<body>
+    <h1>La nevera</h1>
+
+    <form action="/add" method="post">
+        <input name="name" placeholder="Nombre" required>
+        <input name="quantity" type="number" placeholder="cantidad" required>
+        <input name="expires" type="date" required>
+        <button type="submit">Añadir item</button>
+    </form>
+
+    <ul>
+        {% for item in items %}
+            <li>
+                {{ item.name }} ({{ item.quantity }}) - {{ item.expires }}
+                <a href="/delete/{{ item.name }}">❌</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
